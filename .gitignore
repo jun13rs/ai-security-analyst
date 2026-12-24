@@ -1,0 +1,11 @@
+# Too big for GitHub, everyone downloads or builds their own copy
+data/
+*.db
+
+# Python
+venv/
+.venv/
+__pycache__/
+
+# Secret keys
+.env
