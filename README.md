@@ -24,3 +24,8 @@ prove that the login was an attack.
 2. `pip install -r requirements.txt`
 3. `python src/load_logins.py`
 4. `python src/run_sql.py sql/peek.sql`
+
+## Detection ideas
+
+- Too many failed logins from one IP address, which could be password guessing
+- A successful login from a country or device the user has never used before
