@@ -1,31 +1,54 @@
 # AI Security Analyst
 
-Spots suspicious logins with SQL and explains them with AI. Work in progress.
+Paste a website's link and see the warning signs before you sign up or pay.
 
-## Plan
+**Status:** just started. The checks below are planned, and get ticked off as they are built.
 
-- [x] Load labelled login data into SQLite
-- [ ] Flag suspicious logins with SQL rules
-- [ ] Explain each finding with AI, using MITRE ATT&CK as the source
-- [ ] Score the results against the labels and a plain AI model
+## Checks
 
-## Data
+**Link**
+- [ ] How old the site is
+- [ ] Names that copy a well-known brand, like `amaz0n`
+- [ ] Public lists of known scam sites
 
-[Login Data Set for Risk-Based Authentication](https://zenodo.org/record/6782156)
-(Wiefling et al., 2022, CC BY 4.0). It is synthetic data modelled on real logins.
-This project uses the first 500,000 rows.
+**Sign-up**
+- [ ] Past data leaks
+- [ ] Forms that ask for more than they need
+- [ ] Other companies tracking you on the page
+- [ ] Whether you can delete your account
 
-`is_attack_ip` means the IP address was on a list of known attackers. It does not
-prove that the login was an attack.
+**Payment**
+- [ ] Encrypted connection
+- [ ] Who handles the card details
+- [ ] Payments you can't get back, like crypto only
+- [ ] Refund policy
+
+**Honesty**
+- [ ] Claims that don't match the facts, like "since 2010" on a new site
+- [ ] Sale timers that restart when you refresh
+- [ ] A real address or phone number
+- [ ] Hidden text that tries to trick an AI
+
+## How it will work
+
+1. Python collects facts about the site
+2. Each warning sign is worth points, which add up to a trust percentage
+3. AI explains the result in plain English, using only the collected facts
+4. Every scan is saved in a SQL database, to compare sites
+5. The score is tested on sites already known to be scams or real
+
+Later: a review page for each scanned site.
+
+## Limits
+
+- A good score doesn't prove a site is safe. It means no warning signs were found.
+- It only looks at public information and never tries to break into a site.
 
 ## Setup
 
-1. Download `rba-dataset.zip` (1.1 GB) from the link above into a folder called `data`. Do not unzip it.
-2. `pip install -r requirements.txt`
-3. `python src/load_logins.py`
-4. `python src/run_sql.py sql/peek.sql`
-
-## Detection ideas
-
-- Too many failed logins from one IP address, which could be password guessing
-- A successful login from a country or device the user has never used before
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python src/scan.py example.com
+```

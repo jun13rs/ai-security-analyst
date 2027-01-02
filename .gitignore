@@ -1,4 +1,4 @@
-# Too big for GitHub, everyone downloads or builds their own copy
+# Databases are built by running the code
 data/
 *.db
 
@@ -7,5 +7,5 @@ venv/
 .venv/
 __pycache__/
 
-# Secret keys
+# Secret keys, never push these
 .env
